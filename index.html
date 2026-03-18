@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cerrado Encantado | Flashes de Goiás</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================================
+           VARIÁVEIS DE CORES "FOFAS" (Paleta Pastel Cerrado)
+           ============================================================ */
+        :root {
+            --bg-sweet: #fdfcf5;         /* Creme bem clarinho */
+            --card-front: #ffffff;
+            --card-back: #fff5f8;        /* Rosa quartzo bem suave */
+            --text-main: #5d4037;        /* Marrom café suave (menos agressivo que preto) */
+            --soft-pink: #ffdae9;        /* Rosa bebê */
+            --ipe-yellow: #fff9c4;       /* Amarelo ipê clarinho */
+            --mint-green: #e0f2f1;       /* Verde mente suave */
+            --accent-peach: #ffccbc;     /* Pêssego */
+            
+            /* Sombras suaves para efeito Neumórfico */
+            --shadow-soft: 5px 5px 15px rgba(188, 170, 153, 0.15), 
+                          -5px -5px 15px rgba(255, 255, 255, 0.8);
+            --shadow-hover: 8px 8px 25px rgba(188, 170, 153, 0.2), 
+                           -8px -8px 25px rgba(255, 255, 255, 0.9);
+            
+            /* Transição suave */
+            --ease-swipe: cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
+
+        body {
+            font-family: 'Comfortaa', cursive; /* Fonte arredondada e fofa */
+            background-color: var(--bg-sweet);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Fundo com Elementos Flutuantes (Formas Orgânicas) */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, var(--soft-pink) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, var(--ipe-yellow) 0%, transparent 25%),
+                radial-gradient(circle at 50% 50%, var(--mint-green) 0%, transparent 30%);
+            opacity: 0.4;
+            z-index: -2;
+        }
+
+        /* ============================================================
+           HEADER & RODAPÉ Encantador
+           ============================================================ */
+        header {
+            text-align: center;
+            margin: 30px 0 50px;
+            opacity: 0;
+            animation: fadeInFuzzy 1s ease-out forwards;
+        }
+
+        @keyframes fadeInFuzzy {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive; /* Fonte manuscrita fofa */
+            font-size: clamp(2.2rem, 8vw, 3.8rem);
+            color: #d81b60; /* Rosa vibrante mas doce */
+            text-shadow: 2px 2px 0 var(--white), 4px 4px 0 var(--soft-pink);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #8d6e63;
+            font-weight: 500;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 30px 0;
+            text-align: center;
+            border-top: 2px dashed var(--accent-peach);
+            color: #a1887f;
+            font-size: 0.9rem;
+        }
+
+        /* ============================================================
+           GRID DE FLASHCARDS (FOFO)
+           ============================================================ */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto 50px;
+        }
+
+        /* ============================================================
+           ESTRUTURA E ANIMAÇÃO DO FLASHCARD FOFO
+           ============================================================ */
+        .flashcard {
+            height: 280px; /* Um pouco mais alto para o texto */
+            perspective: 1500px;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: cardPopIn 0.6s var(--ease-swipe) forwards;
+        }
+
+        @keyframes cardPopIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efeito "Bouncy" fofo */
+            transform-style: preserve-3d;
+            border-radius: 30px; /* Bordas MUITO arredondadas */
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* Estado Virado */
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* Hover Suave */
+        .flashcard:hover .flashcard-inner {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-5px) scale(1.02);
+        }
+        
+        /* Se tiver virado, o hover não deve escalar tanto */
+        .flashcard.flipped:hover .flashcard-inner {
+            transform: rotateY(180deg) translateY(-5px);
+        }
+
+        /* ============================================================
+           DESIGN DAS FACES (DOCE & SUAVE)
+           ============================================================ */
+        .front, .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 35px;
+            border-radius: 30px;
+            border: 2px solid transparent;
+            overflow: hidden;
+        }
+
+        /* Efeito de brilho doce na frente */
+        .front::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 60%);
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        /* Design Frente (Pergunta) */
+        .front {
+            background-color: var(--card-front);
+            color: var(--text-main);
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-color: var(--mint-green);
+        }
+
+        /* Ícone decorativo fofo na frente */
+        .front-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            filter: drop-shadow(2px 2px 0 var(--soft-pink));
+        }
+
+        /* Design Verso (Resposta) */
+        .back {
+            background-color: var(--card-back);
+            color: #4e342e;
+            transform: rotateY(180deg);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            border-color: var(--soft-pink);
+            font-weight: 500;
+        }
+
+        /* Dica de interação fofa */
+        .hint {
+            position: absolute;
+            bottom: 15px;
+            font-size: 0.8rem;
+            color: #bcaaa4;
+            text-transform: lowercase;
+            letter-spacing: 1px;
+            font-style: italic;
+        }
+
+        /* ============================================================
+           RESPONSIVIDADE Fofa
+           ============================================================ */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .container { grid-template-columns: 1fr; padding: 10px; }
+            .flashcard { height: 250px; }
+            .front { font-size: 1.15rem; padding: 25px; }
+            .back { font-size: 1rem; padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Cerrado Encantado</h1>
+        <p>Tesouros e Curiosidades do Coração do Brasil ✨</p>
+    </header>
+
+    <main class="container" id="fofoContainer"></main>
+
+    <footer>
+        <p>Feito com ❤️ para uma pessoa especial | Projeto ADS 2026</p>
+    </footer>
+
+    <script>
+        /**
+         * BANCO DE DADOS FOFO (20 Flashcards: Mistura de História, Cultura e Natureza Doces)
+         */
+        const historyDoce = [
+            { icon: "🦋", q: "Qual borboleta é o símbolo do Cerrado?", a: "A Borboleta-Monarca, que colore nossos céus com laranja e preto em suas migrações mágicas." },
+            { icon: "🏘️", q: "Onde nasceu o estado fofinho?", a: "Em Vila Boa de Goyaz (Cidade de Goiás). Suas casinhas brancas e ruas de pedra parecem cenário de filme antigo!" },
+            { icon: "🌺", q: "Flor que anuncia o fim da seca?", a: "O Ipê-Amarelo! Quando ele floresce, o Cerrado inteiro fica dourado e lindo, esperando a chuva." },
+            { icon: "🥣", q: "Doce de fruta mais famoso?", a: "O Doce de Leite com Pequi (para os fortes!) ou o Cristalizado de Caju-do-Cerrado. Delicinhas locais." },
+            { icon: "🦜", q: "A ave que adora conversar?", a: "A Arara-Canindé. Com suas cores azul e amarelo vibrantes, elas voam em casais e fazem a maior festa." },
+            { icon: "🚂", q: "Como Valparaíso cresceu?", a: "Ela era uma fazenda fofa que acolheu os trabalhadores que construíram Brasília. Um berço de sonhos!" },
+            { icon: "✨", q: "Lenda fofa sobre rios?", a: "Dizem que o Rio Araguaia nasceu das lágrimas de uma índia apaixonada que perdeu seu amor. Uma história triste, mas cheia de sentimento." },
+            { icon: "🫓", q: "Lanche queridinho da tarde?", a: "O Empadão Goiano! Recheado com frango, pequi, guerrari e muito carinho. Impossível comer um só." },
+            { icon: "🌳", q: "Árvore que parece ter 'casca de jacaré'?", a: "O Pau-Santo. Sua casca grossa protege do fogo, mostrando a força e a beleza da nossa natureza." },
+            { icon: "☀️", q: "Por que nosso pôr do sol é tão rosa?", a: "A poeira fina do Cerrado reflete a luz do sol de um jeito único, criando tons de rosa, laranja e violeta inesquecíveis." },
+            { icon: "🧺", q: "Artesanato mais charmoso?", a: "O Capim-Dourado! Floresce apenas no Jalapão (perto daqui), e vira biojóias que parecem ouro de verdade." },
+            { icon: "🎶", q: "Estilo musical que faz o coração bater?", a: "O Sertanejo! Nascido da alma caipira, canta o amor, a terra e as histórias simples da nossa gente." },
+            { icon: "🐻", q: "O urso preguiçoso do Cerrado?", a: "O Tamanduá-Bandeira. Com seu nariz comprido e cauda de 'bandeira', ele é calmo e adora comer formigas." },
+            { icon: "💧", q: "Lago famoso por águas quentes?", a: "O Lago de Caldas Novas. Suas águas termais são como um abraço quentinho da terra, relaxando o corpo e a alma." },
+            { icon: "🍇", q: "Frutinha roxa que dá no tronco?", a: "A Jabuticaba! As árvores ficam cheinhas de 'pérolas negras' doces, perfeitas para comer no pé." },
+            { icon: "🏠", q: "Quem foi Cora Coralina?", a: "Uma doceira e poeta que viveu na Cidade de Goiás. Seus versos simples celebram a vida doce e as coisas pequenas do dia a dia." },
+            { icon: "🦊", q: "O lobo que é vegetariano?", a: "O Lobo-Guará! O 'guará' significa vermelho. Ele é alto, elegante e adora comer a 'fruta-do-lobo', ajudando a plantar novas árvores." },
+            { icon: "🍂", q: "Cheiro doce da chuva no Cerrado?", a: "É o cheiro da terra seca molhada, misturado com o aroma das folhas de pequi e cagaita. Uma essência única e reconfortante." },
+            { icon: "🌽", q: "Comidinha de milho que aquece?", a: "A Pamonha! Doce ou salgada, bem quentinha e com queijo derretendo... É o sabor do conforto e da família." },
+            { icon: "🌙", q: "Céu mais estrelado do Brasil?", a: "Dizem que é o do Cerrado! Longe das luzes das grandes cidades, o céu parece um manto de diamantes, perfeito para fazer pedidos." }
+        ];
+
+        function initializeDoceNexus() {
+            const container = document.getElementById('fofoContainer');
+
+            historyDoce.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'flashcard';
+                // Efeito cascata suave
+                card.style.animationDelay = `${index * 0.08}s`;
+
+                card.innerHTML = `
+                    <div class="flashcard-inner">
+                        <div class="front">
+                            <span class="front-icon">${item.icon}</span>
+                            <p>${item.q}</p>
+                            <span class="hint">Toque com carinho</span>
+                        </div>
+                        <div class="back">
+                            <p>${item.a}</p>
+                        </div>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => {
+                    card.classList.toggle('flipped');
+                });
+
+                container.appendChild(card);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', initializeDoceNexus);
+    </script>
+</body>
+</html>
